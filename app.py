@@ -121,7 +121,7 @@ def get_client():
     return OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
 
 
-# 大标题（原版用了 st.logo 加载图片文件，这里改纯文字，少一个出错点）
+# 大标题用纯文字，不加载图片文件，少一个出错点
 st.title("🎯 AI 面试陪练")
 
 # 初始化会话状态
@@ -196,7 +196,7 @@ if prompt and client is not None:
         stream=True,
     )
 
-    # 流式输出：逐块拼接。先确认 choices 不为空再取内容（原版直接取 [0]，空块会崩）
+    # 流式输出：逐块拼接。先确认 choices 不为空再取内容，空块直接跳过，不然取 [0] 会崩
     response_message = st.empty()
     full_response = ""
     for chunk in response:
